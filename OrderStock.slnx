@@ -1,1 +1,9 @@
-<Solution />
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="OrderStock.API/OrderStock.API.csproj" />
+    <Project Path="OrderStock.Application/OrderStock.Application.csproj" />
+    <Project Path="OrderStock.Domain/OrderStock.Domain.csproj" />
+    <Project Path="OrderStock.Infrastructure/OrderStock.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
