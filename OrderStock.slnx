@@ -6,6 +6,7 @@
     <Project Path="src/OrderStock.Infrastructure/OrderStock.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="OrderStock.Application.UnitTests/OrderStock.Application.UnitTests.csproj" Id="a1b31ba8-157f-425f-962f-8ff9da13eb1c" />
     <Project Path="OrderStock.Domain.UnitTests/OrderStock.Domain.UnitTests.csproj" Id="855650e5-5722-44c9-9b13-5617627f1e9e" />
   </Folder>
 </Solution>
