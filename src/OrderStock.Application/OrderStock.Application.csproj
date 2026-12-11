@@ -13,10 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Common\Behaviors\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\OrderStock.Domain\OrderStock.Domain.csproj" />
   </ItemGroup>
 
