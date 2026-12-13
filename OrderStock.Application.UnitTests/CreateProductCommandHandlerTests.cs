@@ -1,7 +1,8 @@
 ﻿using NSubstitute;
 using OrderStock.Application.Common.Exceptions;
 using OrderStock.Application.Common.Interfaces;
-using OrderStock.Application.Products.Commands.CreateProduct;
+using OrderStock.Application.Products.Commands;
+using OrderStock.Application.Products.Handlers;
 using OrderStock.Domain.Entities;
 using Shouldly;
 using System;

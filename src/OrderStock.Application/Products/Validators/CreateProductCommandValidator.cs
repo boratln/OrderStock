@@ -1,9 +1,10 @@
 ﻿using FluentValidation;
+using OrderStock.Application.Products.Commands;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace OrderStock.Application.Products.Commands.CreateProduct
+namespace OrderStock.Application.Products.Validators
 {
     public class CreateProductCommandValidator:AbstractValidator<CreateProductCommand>
     { public CreateProductCommandValidator(){

@@ -1,12 +1,13 @@
 ﻿using MediatR;
 using OrderStock.Application.Common.Exceptions;
 using OrderStock.Application.Common.Interfaces;
+using OrderStock.Application.Products.Commands;
 using OrderStock.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace OrderStock.Application.Products.Commands.CreateProduct
+namespace OrderStock.Application.Products.Handlers
 {
     public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Guid>
         
