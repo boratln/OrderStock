@@ -28,8 +28,8 @@ namespace OrderStock.Application.Stocks.Handlers
             var stock = await _stockRepository.GetByProductIdAsync(product.Id, cancellationToken);
             if (stock is null)
             {
-                var stockItem = new StockItem(product.Id, request.Quantity);
-                await _stockRepository.AddAsync(stockItem);
+               stock = new StockItem(product.Id, request.Quantity);
+                await _stockRepository.AddAsync(stock);
             }
             else
                 stock.Increase(request.Quantity);

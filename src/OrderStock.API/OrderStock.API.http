@@ -40,3 +40,29 @@ Content-Type: application/json
 }
 
 ###
+
+POST {{OrderStock.API_HostAddress}}/api/Stock
+{
+  "ProductId":"05369056-4FD7-4371-A073-79C2CDE04E67",
+  "Quantity":5
+}
+###
+
+POST {{OrderStock.API_HostAddress}}/api/stock/Create
+Content-Type: application/json
+
+{
+  "ProductId":"05369056-4FD7-4371-A073-79C2CDE04E67",
+  "Quantity":5
+}
+
+###
+
+POST {{OrderStock.API_HostAddress}}/api/stock/Create
+Content-Type: application/json
+
+{
+  //StockDto
+}
+
+###
