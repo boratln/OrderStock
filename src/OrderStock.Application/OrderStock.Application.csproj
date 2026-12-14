@@ -16,10 +16,4 @@
     <ProjectReference Include="..\OrderStock.Domain\OrderStock.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Stocks\Dtos\" />
-    <Folder Include="Stocks\Validators\" />
-    <Folder Include="Stocks\Queries\" />
-  </ItemGroup>
-
 </Project>
