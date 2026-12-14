@@ -16,8 +16,4 @@
     <ProjectReference Include="..\OrderStock.Domain\OrderStock.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Products\Queries\" />
-  </ItemGroup>
-
 </Project>
