@@ -1,7 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OrderStock.Application.Products.Commands;
 using OrderStock.Application.Products.Dtos;
+using OrderStock.Application.Products.Queries;
 
 namespace OrderStock.API.Controllers
 {
@@ -16,10 +18,17 @@ namespace OrderStock.API.Controllers
         {
             _sender = sender;
         }
-        [HttpGet("Id:Guid")]
-        public async Task<ProductDto> GetById(Guid Id,CancellationToken cancellationToken)
+        [HttpPost("Create")]
+        public async Task <IActionResult> Create(CreateProductCommand command,CancellationToken cancellationToken)
         {
-
+            var id=await _sender.Send(command, cancellationToken);
+            return CreatedAtAction(nameof(GetById), new { id }, new { id });
+        }
+        [HttpGet("Id:Guid")]
+        public async Task<ActionResult<ProductDto>> GetById(Guid Id,CancellationToken cancellationToken)
+        {
+            var product=await _sender.Send(new GetByProductIdQuery(Id), cancellationToken);
+            return Ok(product);
         }
     }
 }
