@@ -16,4 +16,8 @@
     <ProjectReference Include="..\OrderStock.Domain\OrderStock.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Customers\Handlers\" />
+  </ItemGroup>
+
 </Project>
