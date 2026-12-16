@@ -18,6 +18,8 @@ namespace OrderStock.Domain.Entities
 
         public Order(Guid customerId)
         {
+            if (customerId == Guid.Empty)
+                throw new DomainException("Geçerli bir müşteri girilmeli");
             CustomerId = customerId;
         }
         public void AddItem(Guid productId,int quantity,decimal unitPrice)
