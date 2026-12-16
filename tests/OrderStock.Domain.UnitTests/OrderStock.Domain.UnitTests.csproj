@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\OrderStock.Domain\OrderStock.Domain.csproj" />
+    <ProjectReference Include="..\..\src\OrderStock.Domain\OrderStock.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

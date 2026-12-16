@@ -2,9 +2,6 @@
 using OrderStock.Domain.Entities;
 using OrderStock.Domain.Enums;
 using Shouldly;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace OrderStock.Domain.UnitTests
 {

@@ -5,9 +5,6 @@ using OrderStock.Application.Products.Commands;
 using OrderStock.Application.Products.Handlers;
 using OrderStock.Domain.Entities;
 using Shouldly;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace OrderStock.Application.UnitTests
 {
