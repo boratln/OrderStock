@@ -6,5 +6,5 @@ using System.Text;
 
 namespace OrderStock.Application.Customers.Queries
 {
-    public record CustomerGetById(Guid id) : IRequest<CustomerDto>;
+    public record CustomerGetByIdQuery(Guid id) : IRequest<CustomerDto>;
 }
