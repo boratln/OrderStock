@@ -18,6 +18,7 @@ namespace OrderStock.Infrastructure
             services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IStockRepository, StockRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
             return services;
         }
     }
