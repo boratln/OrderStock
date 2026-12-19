@@ -56,6 +56,6 @@ public OrderController(ISender sender)
 
             await _sender.Send(new CancelOrderCommand(id), cancellationToken);
             return NoContent();
-        });
+        }
     }
 }
