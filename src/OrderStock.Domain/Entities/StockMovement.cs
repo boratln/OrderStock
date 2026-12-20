@@ -1,4 +1,4 @@
-﻿,using OrderStock.Domain.Common;
+﻿using OrderStock.Domain.Common;
 using OrderStock.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -12,14 +12,14 @@ namespace OrderStock.Domain.Entities
         public int QuantityChange { get; private set; }
         public StockMovementType Type { get; private set; }
         public Guid? OrderId { get; private set; }
-        public DateTime? CreatedAt { get; private set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
         private StockMovement() { }
-        private StockMovement(Guid ProductId,int QuantityChange,StockMovementType Type,Guid? OrderId)
+        private StockMovement(Guid productId, int quantityChange, StockMovementType type, Guid? orderId)
         {
-            ProductId = this.ProductId;
-            QuantityChange= this.QuantityChange;
-            Type= this.Type;
-            OrderId= this.OrderId;
+            ProductId = productId;
+            QuantityChange = quantityChange;
+            Type = type;
+            OrderId = orderId;
         }
 
         public static StockMovement ForStockEntry(Guid productId, int quantity)
@@ -49,7 +49,7 @@ namespace OrderStock.Domain.Entities
         {
             if (ProductId == Guid.Empty)
                 throw new DomainException("Ürün bulunamadı");
-            if (Quantity < 0)
+            if (Quantity <= 0)
                 throw new DomainException("Hareket miktarı 0'dan büyük olmalı");
         }
         private static void ValidateOrder(Guid OrderId)
