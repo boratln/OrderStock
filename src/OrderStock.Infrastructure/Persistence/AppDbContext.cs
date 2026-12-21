@@ -16,6 +16,7 @@ namespace OrderStock.Infrastructure.Persistence
         public DbSet<StockItem> StockItems{ get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<Customer> Customers { get; set; }
+        public DbSet<StockMovement> StockMovements { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);

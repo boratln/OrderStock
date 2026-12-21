@@ -19,6 +19,7 @@ namespace OrderStock.Infrastructure
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IStockRepository, StockRepository>();
             services.AddScoped<IOrderRepository, OrderRepository>();
+            services.AddScoped<IStockMovementRepository, StockMovementRepository>();
             return services;
         }
     }
