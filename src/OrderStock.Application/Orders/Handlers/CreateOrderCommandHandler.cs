@@ -16,13 +16,15 @@ namespace OrderStock.Application.Orders.Handlers
         private readonly ICustomerRepository _customerRepository;
         private readonly IOrderRepository _orderRepository;
         private readonly IStockRepository _stockRepository;
-        public CreateOrderCommandHandler(ICustomerRepository customerRepository, IUnitOfWork unitofwork, IStockRepository stockRepository, IOrderRepository orderRepository, IProductRepository productRepository)
+        private readonly IStockMovementRepository _stockMovementRepository;
+        public CreateOrderCommandHandler(ICustomerRepository customerRepository, IUnitOfWork unitofwork, IStockRepository stockRepository, IOrderRepository orderRepository, IProductRepository productRepository, IStockMovementRepository stockMovementRepository)
         {
             _customerRepository = customerRepository;
             _unitofwork = unitofwork;
             _stockRepository = stockRepository;
             _orderRepository = orderRepository;
             _productRepository = productRepository;
+            _stockMovementRepository = stockMovementRepository;
         }
 
 
@@ -52,6 +54,8 @@ namespace OrderStock.Application.Orders.Handlers
                     throw new ConflictException($"{product.Name} için yeterli stok yok. İstenen Stok: {line.Quantity} adet");
                 stock.Decrease(line.Quantity);
                 order.AddItem(line.ProductId, line.Quantity, product.Price);
+                await _stockMovementRepository.AddAsync(StockMovement.ForOrderPlaced(line.ProductId, line.Quantity, order.Id),cancellationToken);
+
             }
             await _orderRepository.AddAsync(order, cancellationToken);
             await _unitofwork.SaveChangesAsync(cancellationToken);

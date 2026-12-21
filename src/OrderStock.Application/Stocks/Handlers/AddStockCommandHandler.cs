@@ -14,11 +14,13 @@ namespace OrderStock.Application.Stocks.Handlers
         private readonly IStockRepository _stockRepository;
         private readonly IProductRepository _productRepository;
         private readonly IUnitOfWork _unitOfWork;
-        public AddStockCommandHandler(IStockRepository stockRepository, IProductRepository productRepository, IUnitOfWork unitOfWork)
+        private readonly IStockMovementRepository _movementRepository;
+        public AddStockCommandHandler(IStockRepository stockRepository, IProductRepository productRepository, IUnitOfWork unitOfWork, IStockMovementRepository movementRepository)
         {
             _stockRepository = stockRepository;
             _productRepository = productRepository;
             _unitOfWork = unitOfWork;
+            _movementRepository = movementRepository;
         }
 
         public async Task<int> Handle(AddStockCommand request, CancellationToken cancellationToken)
@@ -34,6 +36,7 @@ namespace OrderStock.Application.Stocks.Handlers
             else
                 stock.Increase(request.Quantity);
 
+            await _movementRepository.AddAsync(StockMovement.ForStockEntry(product.Id, request.Quantity), cancellationToken);
             await _unitOfWork.SaveChangesAsync();
             return stock.Quantity;
         }
