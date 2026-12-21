@@ -153,6 +153,37 @@ namespace OrderStock.Infrastructure.Migrations
                     b.ToTable("StockItems", (string)null);
                 });
 
+            modelBuilder.Entity("OrderStock.Domain.Entities.StockMovement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("OrderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("QuantityChange")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("ProductId", "CreatedAt");
+
+                    b.ToTable("StockMovements", (string)null);
+                });
+
             modelBuilder.Entity("OrderStock.Domain.Entities.OrderItem", b =>
                 {
                     b.HasOne("OrderStock.Domain.Entities.Order", null)
@@ -173,6 +204,20 @@ namespace OrderStock.Infrastructure.Migrations
                     b.HasOne("OrderStock.Domain.Entities.Product", null)
                         .WithOne()
                         .HasForeignKey("OrderStock.Domain.Entities.StockItem", "ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("OrderStock.Domain.Entities.StockMovement", b =>
+                {
+                    b.HasOne("OrderStock.Domain.Entities.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("OrderStock.Domain.Entities.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });

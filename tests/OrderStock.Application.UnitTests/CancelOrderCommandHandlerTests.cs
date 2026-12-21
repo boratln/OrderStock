@@ -17,11 +17,12 @@ namespace OrderStock.Application.UnitTests
         private readonly IOrderRepository _orderRepository = Substitute.For<IOrderRepository>();
         private readonly IStockRepository _stockRepository=Substitute.For<IStockRepository>();
         private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
+        private readonly IStockMovementRepository _stockMovementRepository=Substitute.For<IStockMovementRepository>();
         private readonly CancelOrderCommandHandler _handler;
 
         public CancelOrderCommandHandlerTests( )
         {
-            _handler = new CancelOrderCommandHandler(_orderRepository, _unitOfWork, _stockRepository);
+            _handler = new CancelOrderCommandHandler(_orderRepository, _unitOfWork, _stockRepository,_stockMovementRepository);
         }
         [Fact]
         public async Task HandleCancelOrderSuccessfull()

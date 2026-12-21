@@ -18,12 +18,13 @@ namespace OrderStock.Application.UnitTests
         private readonly IProductRepository _productRepository=Substitute.For<IProductRepository>();
         private readonly IOrderRepository _orderRepository=Substitute.For<IOrderRepository>();
         private readonly IUnitOfWork _unitOfWork=Substitute.For<IUnitOfWork>();
+        private readonly IStockMovementRepository _stockMovementRepository = Substitute.For<IStockMovementRepository>();
         private readonly CreateOrderCommandHandler _handler;
         private readonly Customer _customer = new("Bora", "boratulan123@gmail.com");
         private readonly Product _product = new("Kalem-1", "KLM-1", 25m);
         public CreateOrderCommandHandlerTests()
         {
-            _handler = new(_customerRepository, _unitOfWork, _stockRepository, _orderRepository, _productRepository);
+            _handler = new(_customerRepository, _unitOfWork, _stockRepository, _orderRepository, _productRepository,_stockMovementRepository);
             _customerRepository.GetByIdAsync(_customer.Id, Arg.Any<CancellationToken>()).Returns(_customer);
             _productRepository.GetByIdAsync(_product.Id,Arg.Any<CancellationToken>()).Returns(_product);
         }
