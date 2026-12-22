@@ -30,5 +30,11 @@ namespace OrderStock.API.Controllers
             var quantity = await _sender.Send(new AddStockCommand(request.ProductId, request.Quantity), cancellationToken);
             return Ok(new StockDto(request.ProductId, quantity));
         }
+        [HttpGet("{ProductId:Guid}/movements")]
+        public async Task<IActionResult>GetMovements(Guid ProductId, CancellationToken cancellationToken)
+        {
+            var movements=await _sender.Send(new GetStockMovementsQuery(ProductId), cancellationToken);
+            return Ok(movements);
+        }
     }
 }
