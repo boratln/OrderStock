@@ -38,14 +38,14 @@ public OrderController(ISender sender)
             await _sender.Send(new ShipOrderCommand(id), cancellationToken);
             return NoContent();
         }
-        [HttpPost("{id:guid/deliver}")]
+        [HttpPost("{id:guid}/deliver")]
         public async Task<IActionResult> DeliverOrder(Guid id, CancellationToken cancellationToken) { 
         
         await _sender.Send(new DeliverOrderCommand(id), cancellationToken);
             return NoContent();
         
         }
-        [HttpPost("{id:guid/confirm}")]
+        [HttpPost("{id:guid}/confirm")]
         public async Task<IActionResult> ConfirmOrder(Guid id, CancellationToken cancellationToken) {
             await _sender.Send(new ConfirmOrderCommand(id), cancellationToken);
             return NoContent();
