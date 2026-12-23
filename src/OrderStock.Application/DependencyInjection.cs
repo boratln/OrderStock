@@ -15,6 +15,7 @@ namespace OrderStock.Application
             {
                 cfg.RegisterServicesFromAssembly(assembly);
                 cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+                cfg.AddOpenBehavior(typeof(ConcurrencyRetryBehavior<,>));
             });
             services.AddValidatorsFromAssembly(assembly);
             return services;
