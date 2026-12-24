@@ -17,7 +17,8 @@ namespace OrderStock.API.Controllers
         {
             _sender = sender;
         }
-        [HttpGet("ProductId:Guid")]
+        [HttpGet("{ProductId:guid}")]
+
         public async Task<ActionResult<StockDto>>Get(Guid ProductId,CancellationToken cancellationToken)
         {
             var stock = await _sender.Send(new GetStockByProductIdQuery(ProductId), cancellationToken);
