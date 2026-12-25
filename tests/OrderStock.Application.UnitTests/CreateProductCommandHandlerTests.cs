@@ -1,8 +1,10 @@
-﻿using NSubstitute;
+﻿using FluentValidation.TestHelper;
+using NSubstitute;
 using OrderStock.Application.Common.Exceptions;
 using OrderStock.Application.Common.Interfaces;
 using OrderStock.Application.Products.Commands;
 using OrderStock.Application.Products.Handlers;
+using OrderStock.Application.Products.Validators;
 using OrderStock.Domain.Entities;
 using Shouldly;
 
@@ -13,6 +15,8 @@ namespace OrderStock.Application.UnitTests
         private readonly IProductRepository _productRepository=Substitute.For<IProductRepository>();
         private readonly IUnitOfWork _unitOfWork =Substitute.For<IUnitOfWork>();
         private readonly CreateProductCommandHandler _handler;
+        private readonly CreateProductCommandValidator _validator = new();
+
 
         public CreateProductCommandHandlerTests()
         {
@@ -43,6 +47,33 @@ namespace OrderStock.Application.UnitTests
                 () => _handler.Handle(command, CancellationToken.None));
 
             await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
+        }
+        [Fact]
+        public void Validate_WhenCommandIsValid_ShouldHaveNoErrors()
+        {
+            var result = _validator.TestValidate(new CreateProductCommand("Kalem", "KLM-1", 25m));
+
+            result.ShouldNotHaveAnyValidationErrors();
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void Validate_WhenNameIsEmpty_ShouldHaveError(string name)
+        {
+            var result = _validator.TestValidate(new CreateProductCommand(name, "KLM-1", 25m));
+
+            result.ShouldHaveValidationErrorFor(x => x.Name);
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-5)]
+        public void Validate_WhenPriceIsNotPositive_ShouldHaveError(double price)
+        {
+            var result = _validator.TestValidate(new CreateProductCommand("Kalem", "KLM-1", (decimal)price));
+
+            result.ShouldHaveValidationErrorFor(x => x.Price);
         }
     }
 }

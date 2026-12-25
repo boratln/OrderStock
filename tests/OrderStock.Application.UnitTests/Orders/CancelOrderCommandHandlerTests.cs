@@ -10,7 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace OrderStock.Application.UnitTests
+namespace OrderStock.Application.UnitTests.Orders
 {
     public class CancelOrderCommandHandlerTests
     {

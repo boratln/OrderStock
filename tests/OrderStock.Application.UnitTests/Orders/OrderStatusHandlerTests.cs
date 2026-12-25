@@ -10,7 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace OrderStock.Application.UnitTests
+namespace OrderStock.Application.UnitTests.Orders
 {
     public class OrderStatusHandlerTests
     {
@@ -28,7 +28,7 @@ namespace OrderStock.Application.UnitTests
             var order = CreateItem();
             _orderRepository.GetByIdAsync(order.Id, Arg.Any<CancellationToken>()).Returns(order);
             var handler = new ConfirmOrderCommandHandler(_orderRepository, _unitOfWork);
-            await handler.Handle(new Orders.Commands.ConfirmOrderCommand(order.Id), CancellationToken.None);
+            await handler.Handle(new ConfirmOrderCommand(order.Id), CancellationToken.None);
             order.Status.ShouldBe(Domain.Enums.OrderStatus.Confirmed);
             await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
         }
@@ -39,7 +39,7 @@ namespace OrderStock.Application.UnitTests
             _orderRepository.GetByIdAsync(order, Arg.Any<CancellationToken>()).Returns((Order?)null);
             var handler = new ConfirmOrderCommandHandler(_orderRepository, _unitOfWork);
             await Should.ThrowAsync<NotFoundException>(() =>
-            handler.Handle(new Orders.Commands.ConfirmOrderCommand(order), CancellationToken.None)
+            handler.Handle(new ConfirmOrderCommand(order), CancellationToken.None)
             );
             await _unitOfWork.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
 
