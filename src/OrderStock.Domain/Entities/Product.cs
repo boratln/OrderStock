@@ -30,6 +30,17 @@ namespace OrderStock.Domain.Entities
             Sku = sku;
             Price = price;
         }
+        public void Update(string name,decimal price)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new DomainException("Ad boş olamaz");
+            if (price <= 0)
+                throw new DomainException("Fiyat 0 dan küçük veya eşit olamaz");
+            Name = name.Trim();
+            Price = price;
+
+                    }
         public void Deactivate() => IsActive = false;
+        public void Activate()=>IsActive = true;
     }
 }
