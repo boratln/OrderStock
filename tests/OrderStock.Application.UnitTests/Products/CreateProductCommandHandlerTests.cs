@@ -8,7 +8,7 @@ using OrderStock.Application.Products.Validators;
 using OrderStock.Domain.Entities;
 using Shouldly;
 
-namespace OrderStock.Application.UnitTests
+namespace OrderStock.Application.UnitTests.Products
 {
     public class CreateProductCommandHandlerTests
     {
