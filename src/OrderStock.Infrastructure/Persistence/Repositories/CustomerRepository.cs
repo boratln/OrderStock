@@ -27,6 +27,18 @@ namespace OrderStock.Infrastructure.Persistence.Repositories
             return value;
         }
 
+        public async Task<(List<Customer> Items, int TotalCount)> GetPagedAsync(int page, int pageSize, CancellationToken cancellationToken = default)
+        {
+            var query = _context.Customers
+                 .AsNoTracking()
+                 .OrderBy(x => x.Id)
+                 .ThenBy(x => x.Name);
+            var count=await query.CountAsync(cancellationToken);
+            var items =
+                 await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(cancellationToken);
+            return (items, count);
+        }
+
         public async Task<bool> IsEmail(string email, CancellationToken cancellationToken = default)
         {
             var value=await _context.Customers.AnyAsync(x=>x.Email==email,cancellationToken);

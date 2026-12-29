@@ -23,6 +23,17 @@ namespace OrderStock.Domain.Entities
             Email = email.Trim().ToLowerInvariant();
             Phone = string.IsNullOrWhiteSpace(phone) ? null : phone.Trim();
         }
+        public void Update(string name,string email,string? phone = null)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new DomainException("Ad alanı girilmeli.");
+            if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
+                throw new DomainException("Geçerli bir e-posta adresi girilmeli.");
+            Name = name.Trim();
+            Email = email.Trim().ToLowerInvariant();
+            Phone = string.IsNullOrWhiteSpace(phone) ? "" : phone.Trim();
+
+        }
 
 
     }

@@ -19,7 +19,7 @@ namespace OrderStock.Application.UnitTests.Products
         private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
         private readonly UpdateProductCommandHandler _handler;
 
-        public UpdateProductCommandHandlerTests(UpdateProductCommandHandler handler)
+        public UpdateProductCommandHandlerTests()
         {
             _handler = new UpdateProductCommandHandler(_productRepository, _unitOfWork);
         }
