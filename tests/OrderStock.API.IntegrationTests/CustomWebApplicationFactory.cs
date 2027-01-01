@@ -14,7 +14,21 @@ namespace OrderStock.API.IntegrationTests
     public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         private readonly string _connectionString = BuildConnectionString();
+        private int _disposed;
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && Interlocked.Exchange(ref _disposed, 1) == 0)
+            {
+                using var scope = Services.CreateScope();
 
+                scope.ServiceProvider
+                    .GetRequiredService<AppDbContext>()
+                    .Database
+                    .EnsureDeleted();
+            }
+
+            base.Dispose(disposing);
+        }
         private static string BuildConnectionString()
         {
             var baseConnection = Environment.GetEnvironmentVariable("TEST_DB_CONNECTION")
@@ -46,18 +60,6 @@ namespace OrderStock.API.IntegrationTests
             return host;
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
-            {
-                using var scope = Services.CreateScope();
-
-                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-                dbContext.Database.EnsureDeleted();
-            }
-
-            base.Dispose(disposing);
-        }
+     
     }
 }
