@@ -11,7 +11,7 @@ using System.Text;
 
 namespace OrderStock.API.IntegrationTests
 {
-    public class CustomWebApplicationFactory:WebApplicationFactory<Program>
+    public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         private readonly string _connectionString = BuildConnectionString();
 
@@ -30,7 +30,7 @@ namespace OrderStock.API.IntegrationTests
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            builder.UseSetting("ConnectionStrings:DefaultConnection", _connectionString);
+            builder.UseSetting("ConnectionStrings:DbConnection", _connectionString);
         }
 
         protected override IHost CreateHost(IHostBuilder builder)
@@ -38,7 +38,10 @@ namespace OrderStock.API.IntegrationTests
             var host = base.CreateHost(builder);
 
             using var scope = host.Services.CreateScope();
-            scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            dbContext.Database.Migrate();
 
             return host;
         }
@@ -48,7 +51,10 @@ namespace OrderStock.API.IntegrationTests
             if (disposing)
             {
                 using var scope = Services.CreateScope();
-                scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureDeleted();
+
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+                dbContext.Database.EnsureDeleted();
             }
 
             base.Dispose(disposing);

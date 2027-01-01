@@ -48,7 +48,7 @@ namespace OrderStock.Application.UnitTests.Orders
                 items = [new OrderLineRequest(Guid.NewGuid(), quantity)]
             };
 
-            _validator.TestValidate(command).ShouldHaveValidationErrorFor("Items[0].Quantity");
+            _validator.TestValidate(command).ShouldHaveValidationErrorFor("items[0].Quantity");
         }
     }
 }
