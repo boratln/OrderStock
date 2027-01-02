@@ -22,10 +22,10 @@ namespace OrderStock.Domain.Entities
                 throw new DomainException("Şifre alanı boş olamaz!");
             if (Role == UserRole.Customer && (CustomerId == null || CustomerId == Guid.Empty))
                 throw new DomainException("Kullanıcı müşteri kaydına bağlı olmalı");
-            Email = this.Email.Trim().ToLowerInvariant();
-            PasswordHash = this.PasswordHash;
-            Role = this.Role;
-            CustomerId= this.CustomerId;
+            this.Email = Email.Trim().ToLowerInvariant();
+            this.PasswordHash = PasswordHash;
+            this.Role = Role;
+            this.CustomerId = CustomerId;
         }
     }
 }
